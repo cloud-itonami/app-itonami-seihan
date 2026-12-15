@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-seihan
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.seihanseihanplate.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-seihan")
+  (:iri-base "https://itonami.cloud/ns/seihan-seihan-plate#")
+
+  (class :seihan-seihan-plate/SeihanPlateJob
+    (:extends [:kotoba/Resource])
+    (:implements [:seihan-seihan-plate/DomainGovernedArtifact])
+    (:primary-key :seihan-seihan-plate/jobId)
+    (:required [:seihan-seihan-plate/jobId :seihan-seihan-plate/pageCount :seihan-seihan-plate/colorSet :seihan-seihan-plate/paperWidthMm :seihan-seihan-plate/paperHeightMm :seihan-seihan-plate/bleedMm :seihan-seihan-plate/trapMm])
+    (:invariant "A SeihanPlateJob cannot be approved unless pageCount > 0 and colorSet is non-empty.")
+    (:meaning "Domain invariant enforcing that a plate job must have at least one color and positive page count before approval."))
+
+  (class :seihan-seihan-plate/SeihanPlate
+    (:extends [:kotoba/Resource])
+    (:implements [:seihan-seihan-plate/DomainGovernedArtifact])
+    (:primary-key :seihan-seihan-plate/plateId)
+    (:required [:seihan-seihan-plate/plateId :seihan-seihan-plate/plateName :seihan-seihan-plate/plateOrder :seihan-seihan-plate/isSpotColor :seihan-seihan-plate/colorCode :seihan-seihan-plate/filmStatus :seihan-seihan-plate/jobId :seihan-seihan-plate/impositionId])
+    (:invariant "A SeihanPlateJob cannot be approved while any linked SeihanFinding with severity 'blocking' remains unresolved.")
+    (:meaning "Domain invariant ensuring findings are resolved before job approval."))
+
+  (class :seihan-seihan-plate/SeihanImpositionPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:seihan-seihan-plate/DomainGovernedArtifact])
+    (:primary-key :seihan-seihan-plate/impositionId)
+    (:required [:seihan-seihan-plate/impositionId :seihan-seihan-plate/signatureCount :seihan-seihan-plate/trimWidthMm :seihan-seihan-plate/trimHeightMm :seihan-seihan-plate/bleedAllowanceMm :seihan-seihan-plate/isFinalized :seihan-seihan-plate/jobId])
+    (:invariant "Once a SeihanImpositionPlan is finalized, its trim dimensions and signature count become immutable.")
+    (:meaning "Domain invariant preventing modification of finalized imposition plans."))
+
+  (class :seihan-seihan-plate/SeihanFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:seihan-seihan-plate/DomainGovernedArtifact])
+    (:primary-key :seihan-seihan-plate/findingId)
+    (:required [:seihan-seihan-plate/findingId :seihan-seihan-plate/severity :seihan-seihan-plate/message :seihan-seihan-plate/isResolved :seihan-seihan-plate/detectedAt :seihan-seihan-plate/resolvedAt :seihan-seihan-plate/jobId])
+    (:invariant "A SeihanPlate can only be marked as film-output after its parent SeihanPlateJob is approved.")
+    (:meaning "Domain invariant governing plate film output sequencing."))
+
+  (class :seihan-seihan-plate/SeihanPaperSpec
+    (:extends [:kotoba/Resource])
+    (:implements [:seihan-seihan-plate/DomainGovernedArtifact])
+    (:primary-key :seihan-seihan-plate/paperSpecId)
+    (:required [:seihan-seihan-plate/paperSpecId :seihan-seihan-plate/paperName :seihan-seihan-plate/widthMm :seihan-seihan-plate/heightMm :seihan-seihan-plate/weightGsm :seihan-seihan-plate/isCommercialGrade :seihan-seihan-plate/jobId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A paper stock specification used in plate job planning."))
+
+  (relation :seihan-seihan-plate/plateJobHasPlates
+    (:from :seihan-seihan-plate/SeihanPlateJob)
+    (:to :seihan-seihan-plate/SeihanPlate)
+    (:foreign-key :seihan-seihan-plate/jobId))
+
+  (relation :seihan-seihan-plate/plateJobHasImposition
+    (:from :seihan-seihan-plate/SeihanPlateJob)
+    (:to :seihan-seihan-plate/SeihanImpositionPlan)
+    (:foreign-key :seihan-seihan-plate/jobId))
+
+  (relation :seihan-seihan-plate/plateJobHasFindings
+    (:from :seihan-seihan-plate/SeihanPlateJob)
+    (:to :seihan-seihan-plate/SeihanFinding)
+    (:foreign-key :seihan-seihan-plate/jobId))
+
+  (relation :seihan-seihan-plate/plateJobUsesPaperSpec
+    (:from :seihan-seihan-plate/SeihanPlateJob)
+    (:to :seihan-seihan-plate/SeihanPaperSpec)
+    (:foreign-key :seihan-seihan-plate/jobId))
+
+  (relation :seihan-seihan-plate/impositionPlanCoversPlates
+    (:from :seihan-seihan-plate/SeihanImpositionPlan)
+    (:to :seihan-seihan-plate/SeihanPlate)
+    (:foreign-key :seihan-seihan-plate/impositionId))
+
+  (action :seihan-seihan-plate/approve-plate-job
+    (:target :seihan-seihan-plate/SeihanPlateJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a plate job as approved for plate output after all blocking findings are resolved."))
+
+  (action :seihan-seihan-plate/resolve-finding
+    (:target :seihan-seihan-plate/SeihanFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a pre-press finding as resolved and records the resolution timestamp."))
+
+  (action :seihan-seihan-plate/finalize-imposition
+    (:target :seihan-seihan-plate/SeihanImpositionPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Locks the imposition plan as final, preventing further trim or signature changes."))
+
+  (action :seihan-seihan-plate/output-plate-film
+    (:target :seihan-seihan-plate/SeihanPlate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a plate as having its film output generated and ready for verification."))
+
+  (action :seihan-seihan-plate/register-paper-spec
+    (:target :seihan-seihan-plate/SeihanPaperSpec)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new paper stock specification for use in plate job planning."))
+
+)
