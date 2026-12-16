@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerPaperSpec {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    basisWeightGsm: {
+      displayName: 'BasisWeightGsm';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,8 +35,20 @@ export namespace registerPaperSpec {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    finishType: {
+      displayName: 'FinishType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,32 +59,32 @@ export namespace registerPaperSpec {
       nullable: false;
       type: 'string';
     };
-    heightMm: {
-      displayName: 'HeightMm';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    isCommercialGrade: {
-      displayName: 'IsCommercialGrade';
+    isRegistered: {
+      displayName: 'IsRegistered';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    jobId: {
-      displayName: 'JobId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    paperName: {
-      displayName: 'PaperName';
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    paperSpecId: {
-      displayName: 'PaperSpecId';
+    specName: {
+      displayName: 'SpecName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,55 +101,47 @@ export namespace registerPaperSpec {
       nullable: false;
       type: 'string';
     };
-    weightGsm: {
-      displayName: 'WeightGsm';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    widthMm: {
-      displayName: 'WidthMm';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
   };
 
   /**
-   * Registers a new paper stock specification for use in plate job planning.
+   * Register a new paper stock specification with dimensions, weight, and finish details.
    */
   export interface Params {
+    readonly basisWeightGsm: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly finishType: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly heightMm: ActionParam.PrimitiveType<'double'>;
+    readonly isRegistered?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isCommercialGrade?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly jobId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly paperName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly paperSpecId: ActionParam.PrimitiveType<'string'>;
+    readonly specName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly weightGsm?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly widthMm: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new paper stock specification for use in plate job planning.
+     * Register a new paper stock specification with dimensions, weight, and finish details.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPaperSpec.Params,
@@ -140,30 +156,32 @@ export namespace registerPaperSpec {
 }
 
 /**
- * Registers a new paper stock specification for use in plate job planning.
+ * Register a new paper stock specification with dimensions, weight, and finish details.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} basisWeightGsm
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} finishType
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} heightMm
- * @param {ActionParam.PrimitiveType<"boolean">} [isCommercialGrade]
- * @param {ActionParam.PrimitiveType<"string">} [jobId]
- * @param {ActionParam.PrimitiveType<"string">} paperName
- * @param {ActionParam.PrimitiveType<"string">} paperSpecId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRegistered]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} specName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} [weightGsm]
- * @param {ActionParam.PrimitiveType<"double">} widthMm
  */
 export interface registerPaperSpec extends ActionDefinition<registerPaperSpec.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPaperSpec';
-    description: 'Registers a new paper stock specification for use in plate job planning.';
+    description: 'Register a new paper stock specification with dimensions, weight, and finish details.';
     displayName: 'Register Paper Specification';
     modifiedEntities: {
       SeihanPaperSpec: {

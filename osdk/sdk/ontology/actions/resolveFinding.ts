@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resolveFinding {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    detectedAt: {
-      displayName: 'DetectedAt';
+    description: {
+      displayName: 'Description';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -29,14 +35,20 @@ export namespace resolveFinding {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    findingId: {
-      displayName: 'FindingId';
+    findingCode: {
+      displayName: 'FindingCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -50,19 +62,19 @@ export namespace resolveFinding {
     isResolved: {
       displayName: 'IsResolved';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    jobId: {
-      displayName: 'JobId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    message: {
-      displayName: 'Message';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     resolvedAt: {
@@ -92,26 +104,30 @@ export namespace resolveFinding {
   };
 
   /**
-   * Marks a pre-press finding as resolved and records the resolution timestamp.
+   * Mark a pre-press finding as resolved, recording the resolution timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly detectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly description: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingId: ActionParam.PrimitiveType<'string'>;
+    readonly findingCode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResolved: ActionParam.PrimitiveType<'boolean'>;
+    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly jobId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly message: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace resolveFinding {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a pre-press finding as resolved and records the resolution timestamp.
+     * Mark a pre-press finding as resolved, recording the resolution timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveFinding.Params,
@@ -140,21 +156,23 @@ export namespace resolveFinding {
 }
 
 /**
- * Marks a pre-press finding as resolved and records the resolution timestamp.
+ * Mark a pre-press finding as resolved, recording the resolution timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [detectedAt]
+ * @param {ActionParam.PrimitiveType<"string">} description
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} findingId
+ * @param {ActionParam.PrimitiveType<"string">} findingCode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isResolved
- * @param {ActionParam.PrimitiveType<"string">} [jobId]
- * @param {ActionParam.PrimitiveType<"string">} message
+ * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
  * @param {ActionParam.PrimitiveType<"string">} severity
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +181,7 @@ export namespace resolveFinding {
 export interface resolveFinding extends ActionDefinition<resolveFinding.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveFinding';
-    description: 'Marks a pre-press finding as resolved and records the resolution timestamp.';
+    description: 'Mark a pre-press finding as resolved, recording the resolution timestamp.';
     displayName: 'Resolve Finding';
     modifiedEntities: {
       SeihanFinding: {

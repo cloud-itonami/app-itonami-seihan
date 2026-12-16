@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-seihan under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -85,21 +129,24 @@ export const objSeihanPlateJob = defineObject({
   displayName: "Plate Job",
   pluralDisplayName: "Plate Jobs",
   description: "A plate-making job request specifying page count, colors, paper dimensions, bleed, and trap settings.",
-  primaryKeyPropertyApiName: "jobId",
-  titlePropertyApiName: "jobId",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    jobId: str(),
+    entityId: str(),
     pageCount: int(),
-    colorSet: str(),
+    colorChannels: str(),
     paperWidthMm: dbl(),
     paperHeightMm: dbl(),
     bleedMm: dbl(),
     trapMm: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,23 +156,24 @@ export const objSeihanPlate = defineObject({
   apiName: "SeihanPlate",
   displayName: "Plate",
   pluralDisplayName: "Plates",
-  description: "An individual printing plate (CMYK or spot) derived from a plate job.",
-  primaryKeyPropertyApiName: "plateId",
-  titlePropertyApiName: "plateId",
+  description: "An individual printing plate derived from a plate job, representing one color separation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    plateId: str(),
+    entityId: str(),
     plateName: str(),
-    plateOrder: int(),
-    isSpotColor: bool(),
-    colorCode: str(),
-    filmStatus: str(),
-    jobId: str(),
-    impositionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    colorChannel: str(),
+    filmOutputPath: str(),
+    isFilmOutput: bool(),
+    outputTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -135,47 +183,24 @@ export const objSeihanImpositionPlan = defineObject({
   apiName: "SeihanImpositionPlan",
   displayName: "Imposition Plan",
   pluralDisplayName: "Imposition Plans",
-  description: "An imposition (face-up layout) plan including trim dimensions and signature count.",
-  primaryKeyPropertyApiName: "impositionId",
-  titlePropertyApiName: "impositionId",
+  description: "An imposition plan specifying page arrangement, trim dimensions, and signature count for a plate job.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    impositionId: str(),
+    entityId: str(),
     signatureCount: int(),
     trimWidthMm: dbl(),
     trimHeightMm: dbl(),
-    bleedAllowanceMm: dbl(),
     isFinalized: bool(),
-    jobId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSeihanFinding = defineObject({
-  apiName: "SeihanFinding",
-  displayName: "Pre-Press Finding",
-  pluralDisplayName: "Pre-Press Findings",
-  description: "A blocking or advisory finding that must be resolved before plate output.",
-  primaryKeyPropertyApiName: "findingId",
-  titlePropertyApiName: "findingId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    findingId: str(),
-    severity: str(),
-    message: str(),
-    isResolved: bool(),
-    detectedAt: ts(),
-    resolvedAt: ts(),
-    jobId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    finalizedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -185,29 +210,58 @@ export const objSeihanPaperSpec = defineObject({
   apiName: "SeihanPaperSpec",
   displayName: "Paper Specification",
   pluralDisplayName: "Paper Specifications",
-  description: "A paper stock specification used in plate job planning.",
-  primaryKeyPropertyApiName: "paperSpecId",
-  titlePropertyApiName: "paperSpecId",
+  description: "A registered paper stock specification including dimensions, weight, and finish characteristics.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    paperSpecId: str(),
-    paperName: str(),
-    widthMm: dbl(),
-    heightMm: dbl(),
-    weightGsm: dbl(),
-    isCommercialGrade: bool(),
-    jobId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    specName: str(),
+    basisWeightGsm: dbl(),
+    finishType: str(),
+    isRegistered: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPlateJobHasPlates = defineLink({
-  apiName: "plateJobHasPlates",
+export const objSeihanFinding = defineObject({
+  apiName: "SeihanFinding",
+  displayName: "Pre-Press Finding",
+  pluralDisplayName: "Pre-Press Findings",
+  description: "A pre-press finding or issue identified during plate planning that must be resolved before output.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    findingCode: str(),
+    severity: str(),
+    description: str(),
+    isResolved: bool(),
+    resolvedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkPlateJobProducesPlates = defineLink({
+  apiName: "plateJobProducesPlates",
   one: {
     object: objSeihanPlateJob,
     metadata: {
@@ -220,13 +274,13 @@ export const linkPlateJobHasPlates = defineLink({
   toMany: {
     object: objSeihanPlate,
     metadata: {
-      apiName: "job",
-      displayName: "job",
-      pluralDisplayName: "job",
+      apiName: "sourceJob",
+      displayName: "sourceJob",
+      pluralDisplayName: "sourceJob",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "jobId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkPlateJobHasImposition = defineLink({
@@ -234,26 +288,49 @@ export const linkPlateJobHasImposition = defineLink({
   one: {
     object: objSeihanPlateJob,
     metadata: {
-      apiName: "impositionPlan",
-      displayName: "impositionPlan",
-      pluralDisplayName: "impositionPlan",
+      apiName: "impositionPlans",
+      displayName: "impositionPlans",
+      pluralDisplayName: "impositionPlans",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSeihanImpositionPlan,
     metadata: {
-      apiName: "job",
-      displayName: "job",
-      pluralDisplayName: "job",
+      apiName: "sourceJob",
+      displayName: "sourceJob",
+      pluralDisplayName: "sourceJob",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "jobId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkPlateJobHasFindings = defineLink({
-  apiName: "plateJobHasFindings",
+export const linkPlateJobReferencesPaper = defineLink({
+  apiName: "plateJobReferencesPaper",
+  one: {
+    object: objSeihanPlateJob,
+    metadata: {
+      apiName: "paperSpecs",
+      displayName: "paperSpecs",
+      pluralDisplayName: "paperSpecs",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSeihanPaperSpec,
+    metadata: {
+      apiName: "referencingJobs",
+      displayName: "referencingJobs",
+      pluralDisplayName: "referencingJobs",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkPlateJobYieldsFindings = defineLink({
+  apiName: "plateJobYieldsFindings",
   one: {
     object: objSeihanPlateJob,
     metadata: {
@@ -266,110 +343,95 @@ export const linkPlateJobHasFindings = defineLink({
   toMany: {
     object: objSeihanFinding,
     metadata: {
-      apiName: "job",
-      displayName: "job",
-      pluralDisplayName: "job",
+      apiName: "sourceJob",
+      displayName: "sourceJob",
+      pluralDisplayName: "sourceJob",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "jobId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkPlateJobUsesPaperSpec = defineLink({
-  apiName: "plateJobUsesPaperSpec",
+export const linkImpositionPlanUsesPaper = defineLink({
+  apiName: "impositionPlanUsesPaper",
   one: {
-    object: objSeihanPlateJob,
+    object: objSeihanImpositionPlan,
     metadata: {
-      apiName: "paperSpec",
-      displayName: "paperSpec",
-      pluralDisplayName: "paperSpec",
+      apiName: "paperSpecs",
+      displayName: "paperSpecs",
+      pluralDisplayName: "paperSpecs",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSeihanPaperSpec,
     metadata: {
-      apiName: "jobs",
-      displayName: "jobs",
-      pluralDisplayName: "jobs",
+      apiName: "referencingPlans",
+      displayName: "referencingPlans",
+      pluralDisplayName: "referencingPlans",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "jobId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkImpositionPlanCoversPlates = defineLink({
-  apiName: "impositionPlanCoversPlates",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "seihanPlatePlanningToRepositoryAnchor",
   one: {
-    object: objSeihanImpositionPlan,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "coveredPlates",
-      displayName: "coveredPlates",
-      pluralDisplayName: "coveredPlates",
+      apiName: "seihanPlatePlanningGovernedRecords",
+      displayName: "seihanPlatePlanningGovernedRecords",
+      pluralDisplayName: "seihanPlatePlanningGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSeihanPlate,
+    object: objSeihanPlateJob,
     metadata: {
-      apiName: "impositionPlan",
-      displayName: "impositionPlan",
-      pluralDisplayName: "impositionPlan",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "impositionId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "seihanPlatePlanningToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "seihanPlatePlanningDomainItems",
+      displayName: "seihanPlatePlanningDomainItems",
+      pluralDisplayName: "seihanPlatePlanningDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSeihanPlateJob,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionApprovePlateJob = defineCreateObjectAction({
   objectType: objSeihanPlateJob,
   apiName: "approve-plate-job",
   displayName: "Approve Plate Job",
-  description: "Marks a plate job as approved for plate output after all blocking findings are resolved.",
+  description: "Approve a plate job for plate output, setting the isApproved flag to true. Requires all blocking findings to be resolved.",
   status: "active",
   parameterConfiguration: {
-    jobId: reqStr(),
+    entityId: reqStr(),
     pageCount: reqInt(),
-    colorSet: reqStr(),
+    colorChannels: reqStr(),
     paperWidthMm: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionResolveFinding = defineCreateObjectAction({
-  objectType: objSeihanFinding,
-  apiName: "resolve-finding",
-  displayName: "Resolve Finding",
-  description: "Marks a pre-press finding as resolved and records the resolution timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    findingId: reqStr(),
-    severity: reqStr(),
-    message: reqStr(),
-    isResolved: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFinalizeImposition = defineCreateObjectAction({
-  objectType: objSeihanImpositionPlan,
-  apiName: "finalize-imposition",
-  displayName: "Finalize Imposition",
-  description: "Locks the imposition plan as final, preventing further trim or signature changes.",
-  status: "active",
-  parameterConfiguration: {
-    impositionId: reqStr(),
-    signatureCount: reqInt(),
-    trimWidthMm: reqDbl(),
-    trimHeightMm: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -382,13 +444,32 @@ export const actionOutputPlateFilm = defineCreateObjectAction({
   objectType: objSeihanPlate,
   apiName: "output-plate-film",
   displayName: "Output Plate Film",
-  description: "Marks a plate as having its film output generated and ready for verification.",
+  description: "Mark a plate as having its film output generated, recording the output path and timestamp.",
   status: "active",
   parameterConfiguration: {
-    plateId: reqStr(),
+    entityId: reqStr(),
     plateName: reqStr(),
-    plateOrder: reqInt(),
-    isSpotColor: reqBool(),
+    colorChannel: reqStr(),
+    filmOutputPath: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionFinalizeImposition = defineCreateObjectAction({
+  objectType: objSeihanImpositionPlan,
+  apiName: "finalize-imposition",
+  displayName: "Finalize Imposition",
+  description: "Finalize an imposition plan, locking trim dimensions and signature count for production.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    signatureCount: reqInt(),
+    trimWidthMm: reqDbl(),
+    trimHeightMm: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,13 +482,32 @@ export const actionRegisterPaperSpec = defineCreateObjectAction({
   objectType: objSeihanPaperSpec,
   apiName: "register-paper-spec",
   displayName: "Register Paper Specification",
-  description: "Registers a new paper stock specification for use in plate job planning.",
+  description: "Register a new paper stock specification with dimensions, weight, and finish details.",
   status: "active",
   parameterConfiguration: {
-    paperSpecId: reqStr(),
-    paperName: reqStr(),
-    widthMm: reqDbl(),
-    heightMm: reqDbl(),
+    entityId: reqStr(),
+    specName: reqStr(),
+    basisWeightGsm: reqDbl(),
+    finishType: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionResolveFinding = defineCreateObjectAction({
+  objectType: objSeihanFinding,
+  apiName: "resolve-finding",
+  displayName: "Resolve Finding",
+  description: "Mark a pre-press finding as resolved, recording the resolution timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    findingCode: reqStr(),
+    severity: reqStr(),
+    description: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

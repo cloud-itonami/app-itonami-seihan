@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace outputPlateFilm {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    colorCode: {
-      displayName: 'ColorCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    colorChannel: {
+      displayName: 'ColorChannel';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -29,16 +35,22 @@ export namespace outputPlateFilm {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    filmStatus: {
-      displayName: 'FilmStatus';
+    filmOutputPath: {
+      displayName: 'FilmOutputPath';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     governanceStatus: {
@@ -47,29 +59,23 @@ export namespace outputPlateFilm {
       nullable: false;
       type: 'string';
     };
-    impositionId: {
-      displayName: 'ImpositionId';
+    isFilmOutput: {
+      displayName: 'IsFilmOutput';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    isSpotColor: {
-      displayName: 'IsSpotColor';
-      multiplicity: false;
-      nullable: false;
       type: 'boolean';
     };
-    jobId: {
-      displayName: 'JobId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    plateId: {
-      displayName: 'PlateId';
+    outputTimestamp: {
+      displayName: 'OutputTimestamp';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     plateName: {
       displayName: 'PlateName';
@@ -77,11 +83,11 @@ export namespace outputPlateFilm {
       nullable: false;
       type: 'string';
     };
-    plateOrder: {
-      displayName: 'PlateOrder';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,32 +104,34 @@ export namespace outputPlateFilm {
   };
 
   /**
-   * Marks a plate as having its film output generated and ready for verification.
+   * Mark a plate as having its film output generated, recording the output path and timestamp.
    */
   export interface Params {
-    readonly colorCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly colorChannel: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly filmStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly filmOutputPath: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly impositionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isFilmOutput?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isSpotColor: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly jobId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly plateId: ActionParam.PrimitiveType<'string'>;
+    readonly outputTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly plateName: ActionParam.PrimitiveType<'string'>;
 
-    readonly plateOrder: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +141,7 @@ export namespace outputPlateFilm {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a plate as having its film output generated and ready for verification.
+     * Mark a plate as having its film output generated, recording the output path and timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: outputPlateFilm.Params,
@@ -148,31 +156,32 @@ export namespace outputPlateFilm {
 }
 
 /**
- * Marks a plate as having its film output generated and ready for verification.
+ * Mark a plate as having its film output generated, recording the output path and timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [colorCode]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} colorChannel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [filmStatus]
+ * @param {ActionParam.PrimitiveType<"string">} filmOutputPath
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [impositionId]
- * @param {ActionParam.PrimitiveType<"boolean">} isSpotColor
- * @param {ActionParam.PrimitiveType<"string">} [jobId]
- * @param {ActionParam.PrimitiveType<"string">} plateId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFilmOutput]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [outputTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} plateName
- * @param {ActionParam.PrimitiveType<"integer">} plateOrder
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface outputPlateFilm extends ActionDefinition<outputPlateFilm.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'outputPlateFilm';
-    description: 'Marks a plate as having its film output generated and ready for verification.';
+    description: 'Mark a plate as having its film output generated, recording the output path and timestamp.';
     displayName: 'Output Plate Film';
     modifiedEntities: {
       SeihanPlate: {

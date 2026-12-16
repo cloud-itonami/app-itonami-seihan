@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-plate-job": {
       "apiName": "approve-plate-job",
-      "description": "Marks a plate job as approved for plate output after all blocking findings are resolved.",
+      "description": "Approve a plate job for plate output, setting the isApproved flag to true. Requires all blocking findings to be resolved.",
       "displayName": "Approve Plate Job",
       "operations": [
         {
@@ -20,12 +20,21 @@
           "required": false,
           "typeClasses": []
         },
-        "colorSet": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ColorSet",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "colorChannels": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ColorChannels",
           "required": true,
           "typeClasses": []
         },
@@ -44,6 +53,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -109,13 +127,13 @@
             }
           }
         },
-        "jobId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "pageCount": {
@@ -143,6 +161,15 @@
           "description": "",
           "displayName": "PaperWidthMm",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "trapMm": {
@@ -178,7 +205,7 @@
     },
     "finalize-imposition": {
       "apiName": "finalize-imposition",
-      "description": "Locks the imposition plan as final, preventing further trim or signature changes.",
+      "description": "Finalize an imposition plan, locking trim dimensions and signature count for production.",
       "displayName": "Finalize Imposition",
       "operations": [
         {
@@ -187,12 +214,12 @@
         }
       ],
       "parameters": {
-        "bleedAllowanceMm": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BleedAllowanceMm",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -211,6 +238,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -240,6 +276,15 @@
               }
             }
           }
+        },
+        "finalizedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FinalizedAt",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -276,15 +321,6 @@
             }
           }
         },
-        "impositionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ImpositionId",
-          "required": true,
-          "typeClasses": []
-        },
         "isFinalized": {
           "dataType": {
             "type": "boolean"
@@ -294,12 +330,21 @@
           "required": false,
           "typeClasses": []
         },
-        "jobId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +399,7 @@
     },
     "output-plate-film": {
       "apiName": "output-plate-film",
-      "description": "Marks a plate as having its film output generated and ready for verification.",
+      "description": "Mark a plate as having its film output generated, recording the output path and timestamp.",
       "displayName": "Output Plate Film",
       "operations": [
         {
@@ -363,13 +408,22 @@
         }
       ],
       "parameters": {
-        "colorCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ColorCode",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "colorChannel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ColorChannel",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -387,6 +441,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -417,13 +480,13 @@
             }
           }
         },
-        "filmStatus": {
+        "filmOutputPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FilmStatus",
-          "required": false,
+          "displayName": "FilmOutputPath",
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -461,40 +524,31 @@
             }
           }
         },
-        "impositionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ImpositionId",
-          "required": false,
-          "typeClasses": []
-        },
-        "isSpotColor": {
+        "isFilmOutput": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSpotColor",
-          "required": true,
-          "typeClasses": []
-        },
-        "jobId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JobId",
+          "displayName": "IsFilmOutput",
           "required": false,
           "typeClasses": []
         },
-        "plateId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlateId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outputTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OutputTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "plateName": {
@@ -506,13 +560,13 @@
           "required": true,
           "typeClasses": []
         },
-        "plateOrder": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PlateOrder",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -539,7 +593,7 @@
     },
     "register-paper-spec": {
       "apiName": "register-paper-spec",
-      "description": "Registers a new paper stock specification for use in plate job planning.",
+      "description": "Register a new paper stock specification with dimensions, weight, and finish details.",
       "displayName": "Register Paper Specification",
       "operations": [
         {
@@ -548,6 +602,24 @@
         }
       ],
       "parameters": {
+        "basisWeightGsm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BasisWeightGsm",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -563,6 +635,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -592,6 +673,15 @@
               }
             }
           }
+        },
+        "finishType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FinishType",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -628,48 +718,48 @@
             }
           }
         },
-        "heightMm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "HeightMm",
-          "required": true,
-          "typeClasses": []
-        },
-        "isCommercialGrade": {
+        "isRegistered": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCommercialGrade",
+          "displayName": "IsRegistered",
           "required": false,
           "typeClasses": []
         },
-        "jobId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "paperName": {
+        "registeredAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "PaperName",
-          "required": true,
+          "displayName": "RegisteredAt",
+          "required": false,
           "typeClasses": []
         },
-        "paperSpecId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PaperSpecId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "specName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpecName",
           "required": true,
           "typeClasses": []
         },
@@ -690,24 +780,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "weightGsm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "WeightGsm",
-          "required": false,
-          "typeClasses": []
-        },
-        "widthMm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "WidthMm",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-paper-spec",
@@ -715,7 +787,7 @@
     },
     "resolve-finding": {
       "apiName": "resolve-finding",
-      "description": "Marks a pre-press finding as resolved and records the resolution timestamp.",
+      "description": "Mark a pre-press finding as resolved, recording the resolution timestamp.",
       "displayName": "Resolve Finding",
       "operations": [
         {
@@ -724,6 +796,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -733,13 +814,13 @@
           "required": true,
           "typeClasses": []
         },
-        "detectedAt": {
+        "description": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DetectedAt",
-          "required": false,
+          "displayName": "Description",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -748,6 +829,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -778,12 +868,12 @@
             }
           }
         },
-        "findingId": {
+        "findingCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FindingId",
+          "displayName": "FindingCode",
           "required": true,
           "typeClasses": []
         },
@@ -828,25 +918,25 @@
           },
           "description": "",
           "displayName": "IsResolved",
-          "required": true,
-          "typeClasses": []
-        },
-        "jobId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JobId",
           "required": false,
           "typeClasses": []
         },
-        "message": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Message",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "resolvedAt": {
@@ -892,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-seihan under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "SeihanFinding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1011,11 +1093,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "job",
+          "apiName": "sourceJob",
           "cardinality": "ONE",
-          "displayName": "job",
-          "foreignKeyPropertyApiName": "jobId",
-          "linkTypeRid": "ri.SeihanPlateJob.plate-job-has-findings.SeihanFinding",
+          "displayName": "sourceJob",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SeihanPlateJob.plate-job-yields-findings.SeihanFinding",
           "objectTypeApiName": "SeihanPlateJob",
           "status": "ACTIVE"
         }
@@ -1024,7 +1106,7 @@
         "aliases": [],
         "apiName": "SeihanFinding",
         "datasources": [],
-        "description": "A blocking or advisory finding that must be resolved before plate output.",
+        "description": "A pre-press finding or issue identified during plate planning that must be resolved before output.",
         "displayName": "Pre-Press Finding",
         "icon": {
           "color": "#2D72D2",
@@ -1032,8 +1114,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "findingId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeihanFinding.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1046,12 +1140,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "detectedAt": {
+          "description": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "DetectedAt",
-            "rid": "ri.SeihanFinding.detectedAt",
+            "displayName": "Description",
+            "rid": "ri.SeihanFinding.description",
             "status": {
               "type": "active"
             },
@@ -1070,6 +1164,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SeihanFinding.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1082,12 +1188,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingId": {
+          "findingCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FindingId",
-            "rid": "ri.SeihanFinding.findingId",
+            "displayName": "FindingCode",
+            "rid": "ri.SeihanFinding.findingCode",
             "status": {
               "type": "active"
             },
@@ -1118,24 +1224,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.SeihanFinding.jobId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeihanFinding.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "message": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Message",
-            "rid": "ri.SeihanFinding.message",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeihanFinding.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1193,14 +1299,14 @@
         },
         "rid": "ri.SeihanFinding",
         "status": "ACTIVE",
-        "titleProperty": "findingId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SeihanImpositionPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1209,20 +1315,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "job",
+          "apiName": "sourceJob",
           "cardinality": "ONE",
-          "displayName": "job",
-          "foreignKeyPropertyApiName": "jobId",
+          "displayName": "sourceJob",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SeihanPlateJob.plate-job-has-imposition.SeihanImpositionPlan",
           "objectTypeApiName": "SeihanPlateJob",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coveredPlates",
+          "apiName": "paperSpecs",
           "cardinality": "MANY",
-          "displayName": "coveredPlates",
-          "linkTypeRid": "ri.SeihanImpositionPlan.imposition-plan-covers-plates.SeihanPlate",
-          "objectTypeApiName": "SeihanPlate",
+          "displayName": "paperSpecs",
+          "linkTypeRid": "ri.SeihanImpositionPlan.imposition-plan-uses-paper.SeihanPaperSpec",
+          "objectTypeApiName": "SeihanPaperSpec",
           "status": "ACTIVE"
         }
       ],
@@ -1230,7 +1336,7 @@
         "aliases": [],
         "apiName": "SeihanImpositionPlan",
         "datasources": [],
-        "description": "An imposition (face-up layout) plan including trim dimensions and signature count.",
+        "description": "An imposition plan specifying page arrangement, trim dimensions, and signature count for a plate job.",
         "displayName": "Imposition Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1238,14 +1344,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "impositionId",
+        "primaryKey": "entityId",
         "properties": {
-          "bleedAllowanceMm": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "BleedAllowanceMm",
-            "rid": "ri.SeihanImpositionPlan.bleedAllowanceMm",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeihanImpositionPlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1276,12 +1382,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SeihanImpositionPlan.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.SeihanImpositionPlan.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "finalizedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FinalizedAt",
+            "rid": "ri.SeihanImpositionPlan.finalizedAt",
             "status": {
               "type": "active"
             },
@@ -1300,18 +1430,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "impositionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ImpositionId",
-            "rid": "ri.SeihanImpositionPlan.impositionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isFinalized": {
             "dataType": {
               "type": "boolean"
@@ -1324,12 +1442,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.SeihanImpositionPlan.jobId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeihanImpositionPlan.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeihanImpositionPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1399,14 +1529,14 @@
         },
         "rid": "ri.SeihanImpositionPlan",
         "status": "ACTIVE",
-        "titleProperty": "impositionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SeihanPaperSpec": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1415,12 +1545,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "jobs",
+          "apiName": "referencingJobs",
           "cardinality": "ONE",
-          "displayName": "jobs",
-          "foreignKeyPropertyApiName": "jobId",
-          "linkTypeRid": "ri.SeihanPlateJob.plate-job-uses-paper-spec.SeihanPaperSpec",
+          "displayName": "referencingJobs",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SeihanPlateJob.plate-job-references-paper.SeihanPaperSpec",
           "objectTypeApiName": "SeihanPlateJob",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "referencingPlans",
+          "cardinality": "ONE",
+          "displayName": "referencingPlans",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SeihanImpositionPlan.imposition-plan-uses-paper.SeihanPaperSpec",
+          "objectTypeApiName": "SeihanImpositionPlan",
           "status": "ACTIVE"
         }
       ],
@@ -1428,7 +1567,7 @@
         "aliases": [],
         "apiName": "SeihanPaperSpec",
         "datasources": [],
-        "description": "A paper stock specification used in plate job planning.",
+        "description": "A registered paper stock specification including dimensions, weight, and finish characteristics.",
         "displayName": "Paper Specification",
         "icon": {
           "color": "#2D72D2",
@@ -1436,8 +1575,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "paperSpecId",
+        "primaryKey": "entityId",
         "properties": {
+          "basisWeightGsm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BasisWeightGsm",
+            "rid": "ri.SeihanPaperSpec.basisWeightGsm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeihanPaperSpec.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1462,12 +1625,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SeihanPaperSpec.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.SeihanPaperSpec.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "finishType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FinishType",
+            "rid": "ri.SeihanPaperSpec.finishType",
             "status": {
               "type": "active"
             },
@@ -1486,60 +1673,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "heightMm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "HeightMm",
-            "rid": "ri.SeihanPaperSpec.heightMm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isCommercialGrade": {
+          "isRegistered": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCommercialGrade",
-            "rid": "ri.SeihanPaperSpec.isCommercialGrade",
+            "displayName": "IsRegistered",
+            "rid": "ri.SeihanPaperSpec.isRegistered",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.SeihanPaperSpec.jobId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeihanPaperSpec.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "paperName": {
+          "registeredAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "PaperName",
-            "rid": "ri.SeihanPaperSpec.paperName",
+            "displayName": "RegisteredAt",
+            "rid": "ri.SeihanPaperSpec.registeredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "paperSpecId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PaperSpecId",
-            "rid": "ri.SeihanPaperSpec.paperSpecId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeihanPaperSpec.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "specName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SpecName",
+            "rid": "ri.SeihanPaperSpec.specName",
             "status": {
               "type": "active"
             },
@@ -1569,42 +1756,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "weightGsm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "WeightGsm",
-            "rid": "ri.SeihanPaperSpec.weightGsm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "widthMm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "WidthMm",
-            "rid": "ri.SeihanPaperSpec.widthMm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SeihanPaperSpec",
         "status": "ACTIVE",
-        "titleProperty": "paperSpecId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SeihanPlate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1613,21 +1776,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "job",
+          "apiName": "sourceJob",
           "cardinality": "ONE",
-          "displayName": "job",
-          "foreignKeyPropertyApiName": "jobId",
-          "linkTypeRid": "ri.SeihanPlateJob.plate-job-has-plates.SeihanPlate",
+          "displayName": "sourceJob",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SeihanPlateJob.plate-job-produces-plates.SeihanPlate",
           "objectTypeApiName": "SeihanPlateJob",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "impositionPlan",
-          "cardinality": "ONE",
-          "displayName": "impositionPlan",
-          "foreignKeyPropertyApiName": "impositionId",
-          "linkTypeRid": "ri.SeihanImpositionPlan.imposition-plan-covers-plates.SeihanPlate",
-          "objectTypeApiName": "SeihanImpositionPlan",
           "status": "ACTIVE"
         }
       ],
@@ -1635,7 +1789,7 @@
         "aliases": [],
         "apiName": "SeihanPlate",
         "datasources": [],
-        "description": "An individual printing plate (CMYK or spot) derived from a plate job.",
+        "description": "An individual printing plate derived from a plate job, representing one color separation.",
         "displayName": "Plate",
         "icon": {
           "color": "#2D72D2",
@@ -1643,14 +1797,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "plateId",
+        "primaryKey": "entityId",
         "properties": {
-          "colorCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ColorCode",
-            "rid": "ri.SeihanPlate.colorCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeihanPlate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "colorChannel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ColorChannel",
+            "rid": "ri.SeihanPlate.colorChannel",
             "status": {
               "type": "active"
             },
@@ -1681,6 +1847,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SeihanPlate.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1693,12 +1871,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filmStatus": {
+          "filmOutputPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FilmStatus",
-            "rid": "ri.SeihanPlate.filmStatus",
+            "displayName": "FilmOutputPath",
+            "rid": "ri.SeihanPlate.filmOutputPath",
             "status": {
               "type": "active"
             },
@@ -1717,48 +1895,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "impositionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ImpositionId",
-            "rid": "ri.SeihanPlate.impositionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isSpotColor": {
+          "isFilmOutput": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSpotColor",
-            "rid": "ri.SeihanPlate.isSpotColor",
+            "displayName": "IsFilmOutput",
+            "rid": "ri.SeihanPlate.isFilmOutput",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.SeihanPlate.jobId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeihanPlate.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plateId": {
+          "outputTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "PlateId",
-            "rid": "ri.SeihanPlate.plateId",
+            "displayName": "OutputTimestamp",
+            "rid": "ri.SeihanPlate.outputTimestamp",
             "status": {
               "type": "active"
             },
@@ -1777,12 +1943,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plateOrder": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PlateOrder",
-            "rid": "ri.SeihanPlate.plateOrder",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeihanPlate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1816,14 +1982,14 @@
         },
         "rid": "ri.SeihanPlate",
         "status": "ACTIVE",
-        "titleProperty": "plateId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SeihanPlateJob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1835,32 +2001,50 @@
           "apiName": "plates",
           "cardinality": "MANY",
           "displayName": "plates",
-          "linkTypeRid": "ri.SeihanPlateJob.plate-job-has-plates.SeihanPlate",
+          "linkTypeRid": "ri.SeihanPlateJob.plate-job-produces-plates.SeihanPlate",
           "objectTypeApiName": "SeihanPlate",
           "status": "ACTIVE"
         },
         {
-          "apiName": "impositionPlan",
+          "apiName": "impositionPlans",
           "cardinality": "MANY",
-          "displayName": "impositionPlan",
+          "displayName": "impositionPlans",
           "linkTypeRid": "ri.SeihanPlateJob.plate-job-has-imposition.SeihanImpositionPlan",
           "objectTypeApiName": "SeihanImpositionPlan",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "paperSpecs",
+          "cardinality": "MANY",
+          "displayName": "paperSpecs",
+          "linkTypeRid": "ri.SeihanPlateJob.plate-job-references-paper.SeihanPaperSpec",
+          "objectTypeApiName": "SeihanPaperSpec",
           "status": "ACTIVE"
         },
         {
           "apiName": "findings",
           "cardinality": "MANY",
           "displayName": "findings",
-          "linkTypeRid": "ri.SeihanPlateJob.plate-job-has-findings.SeihanFinding",
+          "linkTypeRid": "ri.SeihanPlateJob.plate-job-yields-findings.SeihanFinding",
           "objectTypeApiName": "SeihanFinding",
           "status": "ACTIVE"
         },
         {
-          "apiName": "paperSpec",
-          "cardinality": "MANY",
-          "displayName": "paperSpec",
-          "linkTypeRid": "ri.SeihanPlateJob.plate-job-uses-paper-spec.SeihanPaperSpec",
-          "objectTypeApiName": "SeihanPaperSpec",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.seihan-plate-planning-to-repository-anchor.SeihanPlateJob",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.seihan-plate-planning-to-canonical-parent.SeihanPlateJob",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1876,7 +2060,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "jobId",
+        "primaryKey": "entityId",
         "properties": {
           "bleedMm": {
             "dataType": {
@@ -1890,12 +2074,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "colorSet": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ColorSet",
-            "rid": "ri.SeihanPlateJob.colorSet",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeihanPlateJob.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "colorChannels": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ColorChannels",
+            "rid": "ri.SeihanPlateJob.colorChannels",
             "status": {
               "type": "active"
             },
@@ -1926,6 +2122,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SeihanPlateJob.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1950,12 +2158,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.SeihanPlateJob.jobId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeihanPlateJob.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1992,6 +2200,18 @@
             },
             "displayName": "PaperWidthMm",
             "rid": "ri.SeihanPlateJob.paperWidthMm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeihanPlateJob.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2037,57 +2257,179 @@
         },
         "rid": "ri.SeihanPlateJob",
         "status": "ACTIVE",
-        "titleProperty": "jobId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "seihanPlatePlanningGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "seihanPlatePlanningGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.seihan-plate-planning-to-repository-anchor.SeihanPlateJob",
+          "objectTypeApiName": "SeihanPlateJob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "seihanPlatePlanningDomainItems",
+          "cardinality": "MANY",
+          "displayName": "seihanPlatePlanningDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.seihan-plate-planning-to-canonical-parent.SeihanPlateJob",
+          "objectTypeApiName": "SeihanPlateJob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSeihan",
-    "description": "Ontology for commercial paper printing plate-making (seihan) decision planning, covering plate jobs, imposition plans, and pre-press findings.",
+    "description": "Governed ontology for commercial paper plate-making (seihan) covering plate jobs, imposition plans, paper specifications, plate outputs, and pre-press findings.",
     "displayName": "Seihan Plate Planning Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-seihan-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

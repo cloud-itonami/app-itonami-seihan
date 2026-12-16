@@ -2,107 +2,126 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.seihanseihanplate.ontology
+(ontology cloud.itonami.seihanplateplanning.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-seihan")
-  (:iri-base "https://itonami.cloud/ns/seihan-seihan-plate#")
+  (:iri-base "https://itonami.cloud/ns/seihan-plate-planning#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :seihan-seihan-plate/SeihanPlateJob
+  (class :seihan-plate-planning/SeihanPlateJob
     (:extends [:kotoba/Resource])
-    (:implements [:seihan-seihan-plate/DomainGovernedArtifact])
-    (:primary-key :seihan-seihan-plate/jobId)
-    (:required [:seihan-seihan-plate/jobId :seihan-seihan-plate/pageCount :seihan-seihan-plate/colorSet :seihan-seihan-plate/paperWidthMm :seihan-seihan-plate/paperHeightMm :seihan-seihan-plate/bleedMm :seihan-seihan-plate/trapMm])
-    (:invariant "A SeihanPlateJob cannot be approved unless pageCount > 0 and colorSet is non-empty.")
-    (:meaning "Domain invariant enforcing that a plate job must have at least one color and positive page count before approval."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :seihan-plate-planning/entityId)
+    (:required [:seihan-plate-planning/entityId :seihan-plate-planning/pageCount :seihan-plate-planning/colorChannels :seihan-plate-planning/paperWidthMm :seihan-plate-planning/paperHeightMm :seihan-plate-planning/bleedMm :seihan-plate-planning/trapMm])
+    (:invariant "A PlateJob may only be approved when all blocking findings are resolved and the validation digest matches.")
+    (:meaning "governance"))
 
-  (class :seihan-seihan-plate/SeihanPlate
+  (class :seihan-plate-planning/SeihanPlate
     (:extends [:kotoba/Resource])
-    (:implements [:seihan-seihan-plate/DomainGovernedArtifact])
-    (:primary-key :seihan-seihan-plate/plateId)
-    (:required [:seihan-seihan-plate/plateId :seihan-seihan-plate/plateName :seihan-seihan-plate/plateOrder :seihan-seihan-plate/isSpotColor :seihan-seihan-plate/colorCode :seihan-seihan-plate/filmStatus :seihan-seihan-plate/jobId :seihan-seihan-plate/impositionId])
-    (:invariant "A SeihanPlateJob cannot be approved while any linked SeihanFinding with severity 'blocking' remains unresolved.")
-    (:meaning "Domain invariant ensuring findings are resolved before job approval."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :seihan-plate-planning/entityId)
+    (:required [:seihan-plate-planning/entityId :seihan-plate-planning/plateName :seihan-plate-planning/colorChannel :seihan-plate-planning/filmOutputPath :seihan-plate-planning/isFilmOutput :seihan-plate-planning/outputTimestamp])
+    (:invariant "An ImpositionPlan becomes immutable once finalized; no further trim or signature changes are permitted.")
+    (:meaning "lifecycle"))
 
-  (class :seihan-seihan-plate/SeihanImpositionPlan
+  (class :seihan-plate-planning/SeihanImpositionPlan
     (:extends [:kotoba/Resource])
-    (:implements [:seihan-seihan-plate/DomainGovernedArtifact])
-    (:primary-key :seihan-seihan-plate/impositionId)
-    (:required [:seihan-seihan-plate/impositionId :seihan-seihan-plate/signatureCount :seihan-seihan-plate/trimWidthMm :seihan-seihan-plate/trimHeightMm :seihan-seihan-plate/bleedAllowanceMm :seihan-seihan-plate/isFinalized :seihan-seihan-plate/jobId])
-    (:invariant "Once a SeihanImpositionPlan is finalized, its trim dimensions and signature count become immutable.")
-    (:meaning "Domain invariant preventing modification of finalized imposition plans."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :seihan-plate-planning/entityId)
+    (:required [:seihan-plate-planning/entityId :seihan-plate-planning/signatureCount :seihan-plate-planning/trimWidthMm :seihan-plate-planning/trimHeightMm :seihan-plate-planning/isFinalized :seihan-plate-planning/finalizedAt])
+    (:invariant "A PaperSpec must be registered before it can be referenced by any PlateJob or ImpositionPlan.")
+    (:meaning "reference-data"))
 
-  (class :seihan-seihan-plate/SeihanFinding
+  (class :seihan-plate-planning/SeihanPaperSpec
     (:extends [:kotoba/Resource])
-    (:implements [:seihan-seihan-plate/DomainGovernedArtifact])
-    (:primary-key :seihan-seihan-plate/findingId)
-    (:required [:seihan-seihan-plate/findingId :seihan-seihan-plate/severity :seihan-seihan-plate/message :seihan-seihan-plate/isResolved :seihan-seihan-plate/detectedAt :seihan-seihan-plate/resolvedAt :seihan-seihan-plate/jobId])
-    (:invariant "A SeihanPlate can only be marked as film-output after its parent SeihanPlateJob is approved.")
-    (:meaning "Domain invariant governing plate film output sequencing."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :seihan-plate-planning/entityId)
+    (:required [:seihan-plate-planning/entityId :seihan-plate-planning/specName :seihan-plate-planning/basisWeightGsm :seihan-plate-planning/finishType :seihan-plate-planning/isRegistered :seihan-plate-planning/registeredAt])
+    (:invariant "A Finding cannot be resolved unless its severity is not blocking, or it has been explicitly overridden by an approved action.")
+    (:meaning "governance"))
 
-  (class :seihan-seihan-plate/SeihanPaperSpec
+  (class :seihan-plate-planning/SeihanFinding
     (:extends [:kotoba/Resource])
-    (:implements [:seihan-seihan-plate/DomainGovernedArtifact])
-    (:primary-key :seihan-seihan-plate/paperSpecId)
-    (:required [:seihan-seihan-plate/paperSpecId :seihan-seihan-plate/paperName :seihan-seihan-plate/widthMm :seihan-seihan-plate/heightMm :seihan-seihan-plate/weightGsm :seihan-seihan-plate/isCommercialGrade :seihan-seihan-plate/jobId])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A paper stock specification used in plate job planning."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :seihan-plate-planning/entityId)
+    (:required [:seihan-plate-planning/entityId :seihan-plate-planning/findingCode :seihan-plate-planning/severity :seihan-plate-planning/description :seihan-plate-planning/isResolved :seihan-plate-planning/resolvedAt])
+    (:invariant "A Plate may only be marked as film-output when its source PlateJob is approved and all findings are resolved.")
+    (:meaning "lifecycle"))
 
-  (relation :seihan-seihan-plate/plateJobHasPlates
-    (:from :seihan-seihan-plate/SeihanPlateJob)
-    (:to :seihan-seihan-plate/SeihanPlate)
-    (:foreign-key :seihan-seihan-plate/jobId))
+  (relation :seihan-plate-planning/plateJobProducesPlates
+    (:from :seihan-plate-planning/SeihanPlateJob)
+    (:to :seihan-plate-planning/SeihanPlate)
+    (:foreign-key :seihan-plate-planning/entityId))
 
-  (relation :seihan-seihan-plate/plateJobHasImposition
-    (:from :seihan-seihan-plate/SeihanPlateJob)
-    (:to :seihan-seihan-plate/SeihanImpositionPlan)
-    (:foreign-key :seihan-seihan-plate/jobId))
+  (relation :seihan-plate-planning/plateJobHasImposition
+    (:from :seihan-plate-planning/SeihanPlateJob)
+    (:to :seihan-plate-planning/SeihanImpositionPlan)
+    (:foreign-key :seihan-plate-planning/entityId))
 
-  (relation :seihan-seihan-plate/plateJobHasFindings
-    (:from :seihan-seihan-plate/SeihanPlateJob)
-    (:to :seihan-seihan-plate/SeihanFinding)
-    (:foreign-key :seihan-seihan-plate/jobId))
+  (relation :seihan-plate-planning/plateJobReferencesPaper
+    (:from :seihan-plate-planning/SeihanPlateJob)
+    (:to :seihan-plate-planning/SeihanPaperSpec)
+    (:foreign-key :seihan-plate-planning/entityId))
 
-  (relation :seihan-seihan-plate/plateJobUsesPaperSpec
-    (:from :seihan-seihan-plate/SeihanPlateJob)
-    (:to :seihan-seihan-plate/SeihanPaperSpec)
-    (:foreign-key :seihan-seihan-plate/jobId))
+  (relation :seihan-plate-planning/plateJobYieldsFindings
+    (:from :seihan-plate-planning/SeihanPlateJob)
+    (:to :seihan-plate-planning/SeihanFinding)
+    (:foreign-key :seihan-plate-planning/entityId))
 
-  (relation :seihan-seihan-plate/impositionPlanCoversPlates
-    (:from :seihan-seihan-plate/SeihanImpositionPlan)
-    (:to :seihan-seihan-plate/SeihanPlate)
-    (:foreign-key :seihan-seihan-plate/impositionId))
+  (relation :seihan-plate-planning/impositionPlanUsesPaper
+    (:from :seihan-plate-planning/SeihanImpositionPlan)
+    (:to :seihan-plate-planning/SeihanPaperSpec)
+    (:foreign-key :seihan-plate-planning/entityId))
 
-  (action :seihan-seihan-plate/approve-plate-job
-    (:target :seihan-seihan-plate/SeihanPlateJob)
+  (cross-relation :seihan-plate-planning/seihanPlatePlanningToRepositoryAnchor
+    (:from :seihan-plate-planning/SeihanPlateJob)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :seihan-plate-planning/repositoryAnchorId))
+
+  (cross-relation :seihan-plate-planning/seihanPlatePlanningToCanonicalParent
+    (:from :seihan-plate-planning/SeihanPlateJob)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :seihan-plate-planning/canonicalTargetId))
+
+  (action :seihan-plate-planning/approve-plate-job
+    (:target :seihan-plate-planning/SeihanPlateJob)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a plate job as approved for plate output after all blocking findings are resolved."))
+    (:meaning "Approve a plate job for plate output, setting the isApproved flag to true. Requires all blocking findings to be resolved."))
 
-  (action :seihan-seihan-plate/resolve-finding
-    (:target :seihan-seihan-plate/SeihanFinding)
+  (action :seihan-plate-planning/output-plate-film
+    (:target :seihan-plate-planning/SeihanPlate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a pre-press finding as resolved and records the resolution timestamp."))
+    (:meaning "Mark a plate as having its film output generated, recording the output path and timestamp."))
 
-  (action :seihan-seihan-plate/finalize-imposition
-    (:target :seihan-seihan-plate/SeihanImpositionPlan)
+  (action :seihan-plate-planning/finalize-imposition
+    (:target :seihan-plate-planning/SeihanImpositionPlan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Locks the imposition plan as final, preventing further trim or signature changes."))
+    (:meaning "Finalize an imposition plan, locking trim dimensions and signature count for production."))
 
-  (action :seihan-seihan-plate/output-plate-film
-    (:target :seihan-seihan-plate/SeihanPlate)
+  (action :seihan-plate-planning/register-paper-spec
+    (:target :seihan-plate-planning/SeihanPaperSpec)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a plate as having its film output generated and ready for verification."))
+    (:meaning "Register a new paper stock specification with dimensions, weight, and finish details."))
 
-  (action :seihan-seihan-plate/register-paper-spec
-    (:target :seihan-seihan-plate/SeihanPaperSpec)
+  (action :seihan-plate-planning/resolve-finding
+    (:target :seihan-plate-planning/SeihanFinding)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new paper stock specification for use in plate job planning."))
+    (:meaning "Mark a pre-press finding as resolved, recording the resolution timestamp."))
 
 )
