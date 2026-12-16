@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SeihanPlateJob } from './SeihanPlateJob.js';
-import type { SeihanImpositionPlan } from './SeihanImpositionPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,33 +17,39 @@ import type {
 
 export namespace SeihanPlate {
   export type PropertyKeys =
-    | 'colorCode'
+    | 'canonicalTargetId'
+    | 'colorChannel'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'filmStatus'
+    | 'filmOutputPath'
     | 'governanceStatus'
-    | 'impositionId'
-    | 'isSpotColor'
-    | 'jobId'
-    | 'plateId'
+    | 'isFilmOutput'
+    | 'ontologyVerificationState'
+    | 'outputTimestamp'
     | 'plateName'
-    | 'plateOrder'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly impositionPlan: $SingleLinkAccessor<SeihanImpositionPlan>;
-    readonly job: $SingleLinkAccessor<SeihanPlateJob>;
+    readonly sourceJob: $SingleLinkAccessor<SeihanPlateJob>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ColorCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly colorCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ColorChannel'
+     */
+    readonly colorChannel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +65,21 @@ export namespace SeihanPlate {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FilmStatus'
+     *   display name: 'FilmOutputPath'
      */
-    readonly filmStatus: $PropType['string'] | undefined;
+    readonly filmOutputPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +89,21 @@ export namespace SeihanPlate {
     /**
      *   property status: active
      *
-     *   display name: 'ImpositionId'
+     *   display name: 'IsFilmOutput'
      */
-    readonly impositionId: $PropType['string'] | undefined;
+    readonly isFilmOutput: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSpotColor'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSpotColor: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OutputTimestamp'
      */
-    readonly jobId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PlateId'
-     */
-    readonly plateId: $PropType['string'];
+    readonly outputTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -108,9 +113,9 @@ export namespace SeihanPlate {
     /**
      *   property status: active
      *
-     *   display name: 'PlateOrder'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly plateOrder: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,16 +149,16 @@ export interface SeihanPlate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SeihanPlate';
-  primaryKeyApiName: 'plateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SeihanPlate.ObjectSet;
     props: SeihanPlate.Props;
     linksType: SeihanPlate.Links;
     strictProps: SeihanPlate.StrictProps;
-    requiredProps: 'plateId';
+    requiredProps: 'entityId';
     apiName: 'SeihanPlate';
-    description: 'An individual printing plate (CMYK or spot) derived from a plate job.';
+    description: 'An individual printing plate derived from a plate job, representing one color separation.';
     displayName: 'Plate';
     icon: {
       type: 'blueprint';
@@ -162,25 +167,30 @@ export interface SeihanPlate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      impositionPlan: $ObjectMetadata.Link<SeihanImpositionPlan, false>;
-      job: $ObjectMetadata.Link<SeihanPlateJob, false>;
+      sourceJob: $ObjectMetadata.Link<SeihanPlateJob, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'plateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ColorCode'
+       *   display name: 'CanonicalTargetId'
        */
-      colorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ColorChannel'
+       */
+      colorChannel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +206,21 @@ export interface SeihanPlate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FilmStatus'
+       *   display name: 'FilmOutputPath'
        */
-      filmStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      filmOutputPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,27 +230,21 @@ export interface SeihanPlate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ImpositionId'
+       *   display name: 'IsFilmOutput'
        */
-      impositionId: $PropertyDef<'string', 'nullable', 'single'>;
+      isFilmOutput: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSpotColor'
+       *   display name: 'OntologyVerificationState'
        */
-      isSpotColor: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OutputTimestamp'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PlateId'
-       */
-      plateId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      outputTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,9 +254,9 @@ export interface SeihanPlate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlateOrder'
+       *   display name: 'RepositoryAnchorId'
        */
-      plateOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +272,7 @@ export interface SeihanPlate extends $ObjectTypeDefinition {
     };
     rid: 'ri.SeihanPlate';
     status: 'ACTIVE';
-    titleProperty: 'plateId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +282,7 @@ export const SeihanPlate = {
   type: 'object',
   apiName: 'SeihanPlate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'plateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SeihanPlate',

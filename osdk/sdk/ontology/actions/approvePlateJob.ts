@@ -17,8 +17,14 @@ export namespace approvePlateJob {
       nullable: true;
       type: 'double';
     };
-    colorSet: {
-      displayName: 'ColorSet';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    colorChannels: {
+      displayName: 'ColorChannels';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,6 +41,12 @@ export namespace approvePlateJob {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,10 +59,10 @@ export namespace approvePlateJob {
       nullable: false;
       type: 'string';
     };
-    jobId: {
-      displayName: 'JobId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     pageCount: {
@@ -70,6 +82,12 @@ export namespace approvePlateJob {
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     trapMm: {
       displayName: 'TrapMm';
@@ -92,28 +110,34 @@ export namespace approvePlateJob {
   };
 
   /**
-   * Marks a plate job as approved for plate output after all blocking findings are resolved.
+   * Approve a plate job for plate output, setting the isApproved flag to true. Requires all blocking findings to be resolved.
    */
   export interface Params {
     readonly bleedMm?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly colorSet: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly colorChannels: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jobId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pageCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly paperHeightMm?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly paperWidthMm: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly trapMm?: ActionParam.PrimitiveType<'double'> | null;
 
@@ -125,7 +149,7 @@ export namespace approvePlateJob {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a plate job as approved for plate output after all blocking findings are resolved.
+     * Approve a plate job for plate output, setting the isApproved flag to true. Requires all blocking findings to be resolved.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approvePlateJob.Params,
@@ -140,22 +164,25 @@ export namespace approvePlateJob {
 }
 
 /**
- * Marks a plate job as approved for plate output after all blocking findings are resolved.
+ * Approve a plate job for plate output, setting the isApproved flag to true. Requires all blocking findings to be resolved.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"double">} [bleedMm]
- * @param {ActionParam.PrimitiveType<"string">} colorSet
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} colorChannels
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} jobId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} pageCount
  * @param {ActionParam.PrimitiveType<"double">} [paperHeightMm]
  * @param {ActionParam.PrimitiveType<"double">} paperWidthMm
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} [trapMm]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace approvePlateJob {
 export interface approvePlateJob extends ActionDefinition<approvePlateJob.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approvePlateJob';
-    description: 'Marks a plate job as approved for plate output after all blocking findings are resolved.';
+    description: 'Approve a plate job for plate output, setting the isApproved flag to true. Requires all blocking findings to be resolved.';
     displayName: 'Approve Plate Job';
     modifiedEntities: {
       SeihanPlateJob: {

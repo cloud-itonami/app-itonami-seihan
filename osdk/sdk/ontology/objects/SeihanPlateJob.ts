@@ -3,8 +3,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SeihanPlate } from './SeihanPlate.js';
 import type { SeihanImpositionPlan } from './SeihanImpositionPlan.js';
-import type { SeihanFinding } from './SeihanFinding.js';
 import type { SeihanPaperSpec } from './SeihanPaperSpec.js';
+import type { SeihanFinding } from './SeihanFinding.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,24 +23,29 @@ import type {
 export namespace SeihanPlateJob {
   export type PropertyKeys =
     | 'bleedMm'
-    | 'colorSet'
+    | 'canonicalTargetId'
+    | 'colorChannels'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobId'
+    | 'ontologyVerificationState'
     | 'pageCount'
     | 'paperHeightMm'
     | 'paperWidthMm'
+    | 'repositoryAnchorId'
     | 'trapMm'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly findings: SeihanFinding.ObjectSet;
-    readonly impositionPlan: SeihanImpositionPlan.ObjectSet;
-    readonly paperSpec: SeihanPaperSpec.ObjectSet;
+    readonly impositionPlans: SeihanImpositionPlan.ObjectSet;
+    readonly paperSpecs: SeihanPaperSpec.ObjectSet;
     readonly plates: SeihanPlate.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -51,9 +58,15 @@ export namespace SeihanPlateJob {
     /**
      *   property status: active
      *
-     *   display name: 'ColorSet'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly colorSet: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ColorChannels'
+     */
+    readonly colorChannels: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,6 +82,12 @@ export namespace SeihanPlateJob {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,9 +100,9 @@ export namespace SeihanPlateJob {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +121,12 @@ export namespace SeihanPlateJob {
      *   display name: 'PaperWidthMm'
      */
     readonly paperWidthMm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,14 +166,14 @@ export interface SeihanPlateJob extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SeihanPlateJob';
-  primaryKeyApiName: 'jobId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SeihanPlateJob.ObjectSet;
     props: SeihanPlateJob.Props;
     linksType: SeihanPlateJob.Links;
     strictProps: SeihanPlateJob.StrictProps;
-    requiredProps: 'jobId';
+    requiredProps: 'entityId';
     apiName: 'SeihanPlateJob';
     description: 'A plate-making job request specifying page count, colors, paper dimensions, bleed, and trap settings.';
     displayName: 'Plate Job';
@@ -159,19 +184,21 @@ export interface SeihanPlateJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       findings: $ObjectMetadata.Link<SeihanFinding, true>;
-      impositionPlan: $ObjectMetadata.Link<SeihanImpositionPlan, true>;
-      paperSpec: $ObjectMetadata.Link<SeihanPaperSpec, true>;
+      impositionPlans: $ObjectMetadata.Link<SeihanImpositionPlan, true>;
+      paperSpecs: $ObjectMetadata.Link<SeihanPaperSpec, true>;
       plates: $ObjectMetadata.Link<SeihanPlate, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'jobId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -183,9 +210,15 @@ export interface SeihanPlateJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ColorSet'
+       *   display name: 'CanonicalTargetId'
        */
-      colorSet: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ColorChannels'
+       */
+      colorChannels: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,6 +234,12 @@ export interface SeihanPlateJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,9 +252,9 @@ export interface SeihanPlateJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OntologyVerificationState'
        */
-      jobId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,6 +276,12 @@ export interface SeihanPlateJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'TrapMm'
        */
       trapMm: $PropertyDef<'double', 'nullable', 'single'>;
@@ -255,7 +300,7 @@ export interface SeihanPlateJob extends $ObjectTypeDefinition {
     };
     rid: 'ri.SeihanPlateJob';
     status: 'ACTIVE';
-    titleProperty: 'jobId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -265,7 +310,7 @@ export const SeihanPlateJob = {
   type: 'object',
   apiName: 'SeihanPlateJob',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'jobId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SeihanPlateJob',

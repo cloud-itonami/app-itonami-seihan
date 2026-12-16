@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SeihanPlateJob } from './SeihanPlateJob.js';
-import type { SeihanPlate } from './SeihanPlate.js';
+import type { SeihanPaperSpec } from './SeihanPaperSpec.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,14 +18,16 @@ import type {
 
 export namespace SeihanImpositionPlan {
   export type PropertyKeys =
-    | 'bleedAllowanceMm'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'finalizedAt'
     | 'governanceStatus'
-    | 'impositionId'
     | 'isFinalized'
-    | 'jobId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'signatureCount'
     | 'trimHeightMm'
     | 'trimWidthMm'
@@ -33,17 +35,17 @@ export namespace SeihanImpositionPlan {
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredPlates: SeihanPlate.ObjectSet;
-    readonly job: $SingleLinkAccessor<SeihanPlateJob>;
+    readonly paperSpecs: SeihanPaperSpec.ObjectSet;
+    readonly sourceJob: $SingleLinkAccessor<SeihanPlateJob>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BleedAllowanceMm'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bleedAllowanceMm: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,9 +61,21 @@ export namespace SeihanImpositionPlan {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FinalizedAt'
+     */
+    readonly finalizedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -71,21 +85,21 @@ export namespace SeihanImpositionPlan {
     /**
      *   property status: active
      *
-     *   display name: 'ImpositionId'
-     */
-    readonly impositionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'IsFinalized'
      */
     readonly isFinalized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +151,16 @@ export interface SeihanImpositionPlan extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SeihanImpositionPlan';
-  primaryKeyApiName: 'impositionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SeihanImpositionPlan.ObjectSet;
     props: SeihanImpositionPlan.Props;
     linksType: SeihanImpositionPlan.Links;
     strictProps: SeihanImpositionPlan.StrictProps;
-    requiredProps: 'impositionId';
+    requiredProps: 'entityId';
     apiName: 'SeihanImpositionPlan';
-    description: 'An imposition (face-up layout) plan including trim dimensions and signature count.';
+    description: 'An imposition plan specifying page arrangement, trim dimensions, and signature count for a plate job.';
     displayName: 'Imposition Plan';
     icon: {
       type: 'blueprint';
@@ -155,25 +169,25 @@ export interface SeihanImpositionPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredPlates: $ObjectMetadata.Link<SeihanPlate, true>;
-      job: $ObjectMetadata.Link<SeihanPlateJob, false>;
+      paperSpecs: $ObjectMetadata.Link<SeihanPaperSpec, true>;
+      sourceJob: $ObjectMetadata.Link<SeihanPlateJob, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'impositionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BleedAllowanceMm'
+       *   display name: 'CanonicalTargetId'
        */
-      bleedAllowanceMm: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +203,21 @@ export interface SeihanImpositionPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FinalizedAt'
+       */
+      finalizedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,21 +227,21 @@ export interface SeihanImpositionPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ImpositionId'
-       */
-      impositionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsFinalized'
        */
       isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OntologyVerificationState'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +275,7 @@ export interface SeihanImpositionPlan extends $ObjectTypeDefinition {
     };
     rid: 'ri.SeihanImpositionPlan';
     status: 'ACTIVE';
-    titleProperty: 'impositionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +285,7 @@ export const SeihanImpositionPlan = {
   type: 'object',
   apiName: 'SeihanImpositionPlan',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'impositionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SeihanImpositionPlan',

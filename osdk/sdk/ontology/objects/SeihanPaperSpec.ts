@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SeihanPlateJob } from './SeihanPlateJob.js';
+import type { SeihanImpositionPlan } from './SeihanImpositionPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +18,40 @@ import type {
 
 export namespace SeihanPaperSpec {
   export type PropertyKeys =
+    | 'basisWeightGsm'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'finishType'
     | 'governanceStatus'
-    | 'heightMm'
-    | 'isCommercialGrade'
-    | 'jobId'
-    | 'paperName'
-    | 'paperSpecId'
+    | 'isRegistered'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'specName'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'weightGsm'
-    | 'widthMm';
+    | 'validationDigest';
 
   export interface Links {
-    readonly jobs: $SingleLinkAccessor<SeihanPlateJob>;
+    readonly referencingJobs: $SingleLinkAccessor<SeihanPlateJob>;
+    readonly referencingPlans: $SingleLinkAccessor<SeihanImpositionPlan>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BasisWeightGsm'
+     */
+    readonly basisWeightGsm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +67,21 @@ export namespace SeihanPaperSpec {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FinishType'
+     */
+    readonly finishType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,33 +91,33 @@ export namespace SeihanPaperSpec {
     /**
      *   property status: active
      *
-     *   display name: 'HeightMm'
+     *   display name: 'IsRegistered'
      */
-    readonly heightMm: $PropType['double'] | undefined;
+    readonly isRegistered: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCommercialGrade'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCommercialGrade: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'RegisteredAt'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaperName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly paperName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaperSpecId'
+     *   display name: 'SpecName'
      */
-    readonly paperSpecId: $PropType['string'];
+    readonly specName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,18 +130,6 @@ export namespace SeihanPaperSpec {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WeightGsm'
-     */
-    readonly weightGsm: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WidthMm'
-     */
-    readonly widthMm: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,16 +151,16 @@ export interface SeihanPaperSpec extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SeihanPaperSpec';
-  primaryKeyApiName: 'paperSpecId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SeihanPaperSpec.ObjectSet;
     props: SeihanPaperSpec.Props;
     linksType: SeihanPaperSpec.Links;
     strictProps: SeihanPaperSpec.StrictProps;
-    requiredProps: 'paperSpecId';
+    requiredProps: 'entityId';
     apiName: 'SeihanPaperSpec';
-    description: 'A paper stock specification used in plate job planning.';
+    description: 'A registered paper stock specification including dimensions, weight, and finish characteristics.';
     displayName: 'Paper Specification';
     icon: {
       type: 'blueprint';
@@ -153,18 +169,31 @@ export interface SeihanPaperSpec extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      jobs: $ObjectMetadata.Link<SeihanPlateJob, false>;
+      referencingJobs: $ObjectMetadata.Link<SeihanPlateJob, false>;
+      referencingPlans: $ObjectMetadata.Link<SeihanImpositionPlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'paperSpecId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BasisWeightGsm'
+       */
+      basisWeightGsm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +209,21 @@ export interface SeihanPaperSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FinishType'
+       */
+      finishType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,33 +233,33 @@ export interface SeihanPaperSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HeightMm'
+       *   display name: 'IsRegistered'
        */
-      heightMm: $PropertyDef<'double', 'nullable', 'single'>;
+      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCommercialGrade'
+       *   display name: 'OntologyVerificationState'
        */
-      isCommercialGrade: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'RegisteredAt'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaperName'
+       *   display name: 'RepositoryAnchorId'
        */
-      paperName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaperSpecId'
+       *   display name: 'SpecName'
        */
-      paperSpecId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      specName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,22 +272,10 @@ export interface SeihanPaperSpec extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WeightGsm'
-       */
-      weightGsm: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WidthMm'
-       */
-      widthMm: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.SeihanPaperSpec';
     status: 'ACTIVE';
-    titleProperty: 'paperSpecId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +285,7 @@ export const SeihanPaperSpec = {
   type: 'object',
   apiName: 'SeihanPaperSpec',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'paperSpecId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SeihanPaperSpec',

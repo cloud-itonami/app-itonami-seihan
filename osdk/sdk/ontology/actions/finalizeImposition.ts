@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace finalizeImposition {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bleedAllowanceMm: {
-      displayName: 'BleedAllowanceMm';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,20 +29,26 @@ export namespace finalizeImposition {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
+    finalizedAt: {
+      displayName: 'FinalizedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    impositionId: {
-      displayName: 'ImpositionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,8 +59,14 @@ export namespace finalizeImposition {
       nullable: true;
       type: 'boolean';
     };
-    jobId: {
-      displayName: 'JobId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,24 +104,28 @@ export namespace finalizeImposition {
   };
 
   /**
-   * Locks the imposition plan as final, preventing further trim or signature changes.
+   * Finalize an imposition plan, locking trim dimensions and signature count for production.
    */
   export interface Params {
-    readonly bleedAllowanceMm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly finalizedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly impositionId: ActionParam.PrimitiveType<'string'>;
-
     readonly isFinalized?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly jobId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly signatureCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -125,7 +141,7 @@ export namespace finalizeImposition {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Locks the imposition plan as final, preventing further trim or signature changes.
+     * Finalize an imposition plan, locking trim dimensions and signature count for production.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: finalizeImposition.Params,
@@ -140,20 +156,22 @@ export namespace finalizeImposition {
 }
 
 /**
- * Locks the imposition plan as final, preventing further trim or signature changes.
+ * Finalize an imposition plan, locking trim dimensions and signature count for production.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [bleedAllowanceMm]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [finalizedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} impositionId
  * @param {ActionParam.PrimitiveType<"boolean">} [isFinalized]
- * @param {ActionParam.PrimitiveType<"string">} [jobId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} signatureCount
  * @param {ActionParam.PrimitiveType<"double">} trimHeightMm
  * @param {ActionParam.PrimitiveType<"double">} trimWidthMm
@@ -163,7 +181,7 @@ export namespace finalizeImposition {
 export interface finalizeImposition extends ActionDefinition<finalizeImposition.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'finalizeImposition';
-    description: 'Locks the imposition plan as final, preventing further trim or signature changes.';
+    description: 'Finalize an imposition plan, locking trim dimensions and signature count for production.';
     displayName: 'Finalize Imposition';
     modifiedEntities: {
       SeihanImpositionPlan: {

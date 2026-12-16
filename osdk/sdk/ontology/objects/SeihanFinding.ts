@@ -17,25 +17,33 @@ import type {
 
 export namespace SeihanFinding {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'detectedAt'
+    | 'description'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'findingId'
+    | 'findingCode'
     | 'governanceStatus'
     | 'isResolved'
-    | 'jobId'
-    | 'message'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resolvedAt'
     | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly job: $SingleLinkAccessor<SeihanPlateJob>;
+    readonly sourceJob: $SingleLinkAccessor<SeihanPlateJob>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +53,9 @@ export namespace SeihanFinding {
     /**
      *   property status: active
      *
-     *   display name: 'DetectedAt'
+     *   display name: 'Description'
      */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
+    readonly description: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +65,21 @@ export namespace SeihanFinding {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FindingId'
+     *   display name: 'FindingCode'
      */
-    readonly findingId: $PropType['string'];
+    readonly findingCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +95,15 @@ export namespace SeihanFinding {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Message'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly message: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface SeihanFinding extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SeihanFinding';
-  primaryKeyApiName: 'findingId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SeihanFinding.ObjectSet;
     props: SeihanFinding.Props;
     linksType: SeihanFinding.Links;
     strictProps: SeihanFinding.StrictProps;
-    requiredProps: 'findingId';
+    requiredProps: 'entityId';
     apiName: 'SeihanFinding';
-    description: 'A blocking or advisory finding that must be resolved before plate output.';
+    description: 'A pre-press finding or issue identified during plate planning that must be resolved before output.';
     displayName: 'Pre-Press Finding';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface SeihanFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      job: $ObjectMetadata.Link<SeihanPlateJob, false>;
+      sourceJob: $ObjectMetadata.Link<SeihanPlateJob, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'findingId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,9 +194,9 @@ export interface SeihanFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DetectedAt'
+       *   display name: 'Description'
        */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      description: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +206,21 @@ export interface SeihanFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FindingId'
+       *   display name: 'FindingCode'
        */
-      findingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      findingCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +236,15 @@ export interface SeihanFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OntologyVerificationState'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Message'
+       *   display name: 'RepositoryAnchorId'
        */
-      message: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface SeihanFinding extends $ObjectTypeDefinition {
     };
     rid: 'ri.SeihanFinding';
     status: 'ACTIVE';
-    titleProperty: 'findingId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const SeihanFinding = {
   type: 'object',
   apiName: 'SeihanFinding',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'findingId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SeihanFinding',
